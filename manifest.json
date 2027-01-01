@@ -4,5 +4,13 @@
   "start_url": "./",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#ffffff"
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "https://i.ibb.co/35hmCH6s/att-8-FHTYTqfl5d-CArb-F3q-GOurn4xv2q7yx-Qsd-KXQuzdb-YY.jpg",
+      "sizes": "960x960",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
 }
