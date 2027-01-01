@@ -3,13 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Lịch 2027</title>
+<title>Lịch</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{
-  width:100%;
-  height:100%;
-}
+html,body{width:100%;height:100%}
 body{
   font-family:'Segoe UI',Arial,sans-serif;
   background:#222;
@@ -17,7 +14,6 @@ body{
   display:flex;
   justify-content:center;
   align-items:flex-start;
-  padding:0;
   overflow:hidden;
 }
 .card{
@@ -93,12 +89,7 @@ body{
   gap:10px;
   margin-bottom:10px;
 }
-.horizontal .line{
-  flex:1;
-  height:3px;
-  background:#000;
-  border-radius:3px;
-}
+.horizontal .line{flex:1;height:3px;background:#000;border-radius:3px}
 .flower{font-size:20px}
 .bottom-row{
   display:grid;
@@ -113,28 +104,28 @@ body{
   line-height:1.15;
   padding-right:2px;
 }
-.lunar-title{
-  font-size:clamp(11px,3.6vw,14px);
-  font-weight:800;
-}
+.lunar-title{font-size:clamp(11px,3.6vw,14px);font-weight:800}
 .lunar .num{
   font-size:clamp(38px,13vw,52px);
   font-weight:900;
   line-height:1.05;
   margin:2px 0;
 }
-.vertical{
-  width:3px;
-  height:80px;
-  background:#000;
-  margin:0 auto;
-}
-.mu{
+.vertical{width:3px;height:80px;background:#000;margin:0 auto}
+.mu-box{
   color:#000;
-  font-size:clamp(18px,6vw,25px);
   font-weight:900;
   text-align:center;
   padding-left:2px;
+}
+.mu{
+  font-size:25px;
+  font-weight:900;
+}
+.mu-sub{
+  font-size:16px;
+  font-weight:800;
+  margin-top:3px;
 }
 .gz-box{
   margin-top:10px;
@@ -149,12 +140,17 @@ body{
   text-align:center;
 }
 .gz-label{opacity:.75;font-weight:700}
-.deco{
+.debug{
+  margin:8px 4px 0;
+  padding:8px;
+  background:rgba(255,255,255,.75);
+  border-radius:10px;
+  font-size:11px;
   text-align:center;
-  margin-top:10px;
-  font-size:22px;
   color:#000;
+  word-break:break-word;
 }
+.deco{text-align:center;margin-top:10px;font-size:22px;color:#000}
 .hint{
   text-align:center;
   margin:6px 8px 8px;
@@ -162,17 +158,64 @@ body{
   font-size:clamp(10px,3.4vw,12px);
   font-weight:700;
 }
+.action-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin:10px 12px 0;
+}
 .today-btn{
-  display:block;
-  margin:0 auto;
+  flex:0 0 auto;
+  height:44px;
   background:#fff;
   color:#000;
   border:2px solid #000;
   border-radius:14px;
-  padding:8px 18px;
+  padding:0 14px;
   font-weight:900;
-  font-size:14px;
+  font-size:13px;
   cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.find-box{
+  flex:1;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:8px;
+}
+.find-box input{
+  flex:1;
+  min-width:0;
+  height:44px;
+  border:2px solid #000;
+  border-radius:12px;
+  padding:0 8px;
+  font-weight:800;
+  font-size:14px;
+  background:#fff;
+  color:#000;
+  text-align:center;
+  letter-spacing:0.5px;
+}
+.find-btn{
+  flex:0 0 auto;
+  height:44px;
+  background:#fff;
+  color:#000;
+  border:2px solid #000;
+  border-radius:12px;
+  padding:0 14px;
+  font-weight:900;
+  font-size:13px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
 </style>
 </head>
@@ -187,7 +230,7 @@ body{
   </div>
 
   <div class="day-big" id="day">1</div>
-  <div class="week" id="week">THỨ SÁU</div>
+  <div class="week" id="week">ĐANG TẢI...</div>
 
   <div class="middle">
     <div class="horizontal">
@@ -198,66 +241,76 @@ body{
 
     <div class="bottom-row">
       <div class="lunar">
-        <div class="lunar-title" id="lunarMonth">THÁNG MƯỜI MỘT</div>
-        <div class="num" id="lunarDay">24</div>
+        <div class="lunar-title" id="lunarMonth">--</div>
+        <div class="num" id="lunarDay">--</div>
         <div class="lunar-title">ÂM LỊCH</div>
       </div>
 
       <div class="vertical"></div>
 
-      <div class="mu" id="mu">MỰ KHỐT</div>
+      <div class="mu-box">
+        <div class="mu" id="mu">...</div>
+        <div class="mu-sub" id="muSub"></div>
+      </div>
     </div>
 
     <div class="gz-box">
-      <div><span class="gz-label">Ngày:</span> <span id="gzDay">Canh Thìn</span></div>
-      <div><span class="gz-label">Năm:</span> <span id="gzYear">Bính Ngọ</span></div>
+      <div><span class="gz-label">Ngày:</span> <span id="gzDay">--</span></div>
+      <div><span class="gz-label">Tháng:</span> <span id="gzMonth">--</span></div>
+      <div><span class="gz-label">Năm:</span> <span id="gzYear">--</span></div>
     </div>
+
+    <div class="debug" id="debug">Đang tải thư viện...</div>
   </div>
 
   <div class="deco">🌺 🪷 🌺</div>
   <div class="hint">Trượt trái = ngày mai · Trượt phải = hôm trước</div>
-  <button class="today-btn" id="todayBtn">VỀ HÔM NAY</button>
+
+  <div class="action-row">
+    <button class="today-btn" id="todayBtn">VỀ HÔM NAY</button>
+
+    <div class="find-box">
+      <input
+        type="text"
+        id="datePick"
+        placeholder=".../.../...."
+        inputmode="numeric"
+        autocomplete="off"
+      >
+      <button class="find-btn" id="findBtn">TÌM</button>
+    </div>
+  </div>
 </div>
 
-<script>
+<script type="module">
+let LunarCalendar = null;
+
 const names = [
-  "Mự Khốt","Mự Huộng","Mự Táu","Mự Cá","Mự Cáp",
-  "Mự Hặp","Mự Hai","Mự Mơng","Mự Pớc","Mự Cắt"
+  "Mự Khốt",
+  "Mự Huộng",
+  "Mự Táu",
+  "Mự Cá",
+  "Mự Cáp",
+  "Mự Hặp",
+  "Mự Hai",
+  "Mự Mơng",
+  "Mự Pớc",
+  "Mự Cắt"
 ];
 
 const weekNames = ["CHỦ NHẬT","THỨ HAI","THỨ BA","THỨ TƯ","THỨ NĂM","THỨ SÁU","THỨ BẢY"];
 const monthNames = ["THÁNG MỘT","THÁNG HAI","THÁNG BA","THÁNG TƯ","THÁNG NĂM","THÁNG SÁU","THÁNG BẢY","THÁNG TÁM","THÁNG CHÍN","THÁNG MƯỜI","THÁNG MƯỜI MỘT","THÁNG MƯỜI HAI"];
-const lunarMonthNames = ["THÁNG MỘT","THÁNG HAI","THÁNG BA","THÁNG TƯ","THÁNG NĂM","THÁNG SÁU","THÁNG BẢY","THÁNG TÁM","THÁNG CHÍN","THÁNG MƯỜI","THÁNG MƯỜI MỘT","THÁNG CHẠP"];
+const lunarMonthNames = ["THÁNG MỘT","THÁNG HAI","THÁNG BA","THÁNG TƯ","THÁNG NĂM","THÁNG SÁU","THÁNG BẢY","THÁNG TÁM","THÁNG CHÍN","THÁNG MƯỜI","THÁNG MƯỜI MỘT","THÁNG MƯỜI HAI"];
 
-const canArr = ["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"];
-const chiArr = ["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
+const MU_START = new Date(2027, 0, 1);
 
-const lunarNewMoons = [
-  { m: 0,  d: 8,  lm: 12, days: 29 },
-  { m: 1,  d: 6,  lm: 1,  days: 30 },
-  { m: 2,  d: 8,  lm: 2,  days: 30 },
-  { m: 3,  d: 7,  lm: 3,  days: 29 },
-  { m: 4,  d: 6,  lm: 4,  days: 30 },
-  { m: 5,  d: 5,  lm: 5,  days: 29 },
-  { m: 6,  d: 4,  lm: 6,  days: 29 },
-  { m: 7,  d: 2,  lm: 7,  days: 30 },
-  { m: 8,  d: 1,  lm: 8,  days: 29 },
-  { m: 8,  d: 30, lm: 9,  days: 29 },
-  { m: 9,  d: 29, lm: 10, days: 30 },
-  { m: 10, d: 28, lm: 11, days: 30 },
-  { m: 11, d: 28, lm: 12, days: 29 }
-];
-
-const start = new Date(2027, 0, 1);
-const minDate = new Date(2027, 0, 1);
-const maxDate = new Date(2027, 11, 31);
-const tet = new Date(2027, 1, 6);
-
-const SAVE_KEY = "lich2027_current";
 const card = document.getElementById("card");
+const debugEl = document.getElementById("debug");
+const datePick = document.getElementById("datePick");
 
-let current = loadDate();
+let current = new Date();
 let isAnimating = false;
+let libOk = false;
 
 let tracking = false;
 let startX = 0;
@@ -273,103 +326,148 @@ function diffDays(a,b){
   return Math.round((stripTime(b)-stripTime(a))/86400000);
 }
 
-function clampDate(d){
-  d = stripTime(d);
-  if(d < minDate) d = new Date(minDate);
-  if(d > maxDate) d = new Date(maxDate);
-  return d;
-}
-
-function loadDate(){
-  let d = new Date();
-
-  // Bỏ comment nếu muốn nhớ ngày đã lật
-  // const saved = localStorage.getItem(SAVE_KEY);
-  // if(saved) d = new Date(saved);
-
-  return clampDate(d);
-}
-
-function saveDate(){
-  try{
-    localStorage.setItem(SAVE_KEY, current.toISOString());
-  }catch(e){}
-}
-
-function getLunarInfo(d){
-  const n = diffDays(start,d);
-
-  if(d < new Date(2027,0,8)){
-    const ld = 24 + n;
-    const c = ((6+n)%10+10)%10;
-    const z = ((4+n)%12+12)%12;
-
-    return {
-      lm: 11,
-      ld,
-      gzDay:canArr[c]+" "+chiArr[z],
-      gzYear:"Bính Ngọ"
-    };
-  }
-
-  let base = null;
-  for(let i=lunarNewMoons.length-1;i>=0;i--){
-    const item = lunarNewMoons[i];
-    const nd = new Date(2027,item.m,item.d);
-    if(d >= nd){
-      base = item;
-      break;
-    }
-  }
-
-  const baseDate = new Date(2027,base.m,base.d);
-  const off = diffDays(baseDate,d);
-
-  let lm = base.lm;
-  let ld = 1 + off;
-
-  if(ld > base.days){
-    ld -= base.days;
-    lm++;
-  }
-
-  const c = ((6+n)%10+10)%10;
-  const z = ((4+n)%12+12)%12;
-
+function getMu(d){
+  const n = diffDays(MU_START, d);
+  const idx = ((n % 10) + 10) % 10;
   return {
-    lm,
-    ld,
-    gzDay:canArr[c]+" "+chiArr[z],
-    gzYear: d < tet ? "Bính Ngọ" : "Đinh Mùi"
+    name: names[idx],
+    idx,
+    n
   };
+}
+
+function setDatePick(d){
+  // Để trống ô tìm ngày
+}
+
+function parseDdMmYyyy(str){
+  const raw = String(str || "").trim();
+  const parts = raw.split("/");
+
+  if(parts.length !== 3) return null;
+
+  const d = parseInt(parts[0], 10);
+  const m = parseInt(parts[1], 10);
+  const y = parseInt(parts[2], 10);
+
+  if(!d || !m || !y) return null;
+  if(y < 1900 || y > 2100) return null;
+  if(m < 1 || m > 12) return null;
+  if(d < 1 || d > 31) return null;
+
+  const test = new Date(y, m - 1, d);
+
+  if(
+    test.getFullYear() !== y ||
+    test.getMonth() !== m - 1 ||
+    test.getDate() !== d
+  ){
+    return null;
+  }
+
+  return test;
+}
+
+// Tự chèn dấu / thật
+datePick.addEventListener("input", ()=>{
+  let v = datePick.value.replace(/[^0-9]/g, "");
+  if(v.length > 8) v = v.slice(0, 8);
+
+  let out = "";
+
+  if(v.length > 0){
+    out += v.slice(0, 2);
+  }
+  if(v.length >= 3){
+    out += "/" + v.slice(2, 4);
+  }
+  if(v.length >= 5){
+    out += "/" + v.slice(4, 8);
+  }
+
+  datePick.value = out;
+});
+
+function renderError(msg){
+  debugEl.textContent = msg;
+  document.getElementById("week").textContent = "LỖI";
 }
 
 function render(){
   const d = stripTime(current);
-  const info = getLunarInfo(d);
-
-  let idx = diffDays(start,d);
-  idx = ((idx%10)+10)%10;
+  const mu = getMu(d);
 
   document.getElementById("day").textContent = d.getDate();
   document.getElementById("month").textContent = monthNames[d.getMonth()];
   document.getElementById("year").textContent = d.getFullYear();
+  document.getElementById("mu").textContent = mu.name;
+
+  document.getElementById("muSub").textContent =
+    mu.name === "Mự Mơng" ? "(Pạt Tông)" : "";
+
+  setDatePick(d);
+
   document.getElementById("week").textContent = weekNames[d.getDay()];
 
-  document.getElementById("lunarMonth").textContent = lunarMonthNames[info.lm-1];
-  document.getElementById("lunarDay").textContent = info.ld;
-  document.getElementById("gzDay").textContent = info.gzDay;
-  document.getElementById("gzYear").textContent = info.gzYear;
-  document.getElementById("mu").textContent = names[idx];
+  if(!libOk || !LunarCalendar) return;
+
+  try{
+    const cal = LunarCalendar.fromSolar(d.getDate(), d.getMonth() + 1, d.getFullYear());
+    const ld = cal.lunarDate;
+
+    document.getElementById("week").textContent =
+      (cal.dayOfWeek || weekNames[d.getDay()]).toUpperCase();
+
+    document.getElementById("lunarMonth").textContent =
+      (ld.leap ? "NHUẬN " : "") + lunarMonthNames[ld.month - 1];
+
+    document.getElementById("lunarDay").textContent = ld.day;
+    document.getElementById("gzDay").textContent = cal.dayCanChi || "--";
+    document.getElementById("gzMonth").textContent = cal.monthCanChi || "--";
+    document.getElementById("gzYear").textContent = cal.yearCanChi || "--";
+
+    debugEl.textContent =
+      `Dương: ${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()} | ` +
+      `Âm: ${ld.day}/${ld.month}/${ld.year}${ld.leap ? " (nhuận)" : ""} | ` +
+      `Thứ: ${cal.dayOfWeek} | ` +
+      `Ngày: ${cal.dayCanChi} | Tháng: ${cal.monthCanChi} | Năm: ${cal.yearCanChi} | ` +
+      `MU n=${mu.n} idx=${mu.idx}`;
+
+  }catch(e){
+    renderError("Lỗi tính lịch: " + e.message);
+  }
+}
+
+async function loadLib(){
+  try{
+    debugEl.textContent = "Đang tải thư viện...";
+
+    const mod = await import(
+      "https://cdn.jsdelivr.net/npm/@dqcai/vn-lunar@1.0.1/+esm"
+    );
+
+    LunarCalendar = mod.LunarCalendar;
+
+    if(!LunarCalendar){
+      throw new Error("Không có LunarCalendar");
+    }
+
+    const test = LunarCalendar.fromSolar(1, 1, 2027);
+
+    libOk = true;
+    console.log("LIB OK", test);
+    render();
+
+  }catch(e){
+    libOk = false;
+    console.error(e);
+    renderError("LỖI LIB: " + e.message + " | Mự + tìm ngày vẫn chạy");
+    render();
+  }
 }
 
 function changeDay(step){
   if(isAnimating) return;
-
-  const test = new Date(current);
-  test.setDate(test.getDate() + step);
-
-  if(test < minDate || test > maxDate) return;
 
   isAnimating = true;
 
@@ -377,8 +475,9 @@ function changeDay(step){
   card.style.opacity = "0";
 
   setTimeout(()=>{
-    current = clampDate(test);
-    saveDate();
+    const test = new Date(current);
+    test.setDate(test.getDate() + step);
+    current = stripTime(test);
     render();
 
     card.style.transition = "none";
@@ -399,14 +498,37 @@ function changeDay(step){
 
 document.getElementById("todayBtn").addEventListener("click", ()=>{
   if(isAnimating) return;
-  current = clampDate(new Date());
-  saveDate();
+  current = new Date();
   render();
+});
+
+document.getElementById("findBtn").addEventListener("click", ()=>{
+  if(isAnimating) return;
+
+  const val = datePick.value;
+  const picked = parseDdMmYyyy(val);
+
+  if(!picked){
+    debugEl.textContent = "Sai ngày! Nhập: dd/mm/yyyy";
+    return;
+  }
+
+  current = stripTime(picked);
+  render();
+
+  datePick.value = "";
+  datePick.blur();
+});
+
+datePick.addEventListener("keydown", e=>{
+  if(e.key === "Enter"){
+    e.preventDefault();
+    document.getElementById("findBtn").click();
+  }
 });
 
 card.addEventListener("touchstart", e=>{
   if(isAnimating) return;
-
   tracking = true;
   swiped = false;
   startX = e.touches[0].clientX;
@@ -415,17 +537,13 @@ card.addEventListener("touchstart", e=>{
 
 card.addEventListener("touchmove", e=>{
   if(!tracking) return;
-
   const x = e.touches[0].clientX;
   const y = e.touches[0].clientY;
   const dx = x - startX;
   const dy = y - startY;
 
   if(Math.abs(dx) < 12 && Math.abs(dy) < 12) return;
-
-  if(Math.abs(dx) > Math.abs(dy)){
-    swiped = true;
-  }
+  if(Math.abs(dx) > Math.abs(dy)) swiped = true;
 },{passive:true});
 
 card.addEventListener("touchend", e=>{
@@ -441,14 +559,13 @@ card.addEventListener("touchend", e=>{
   if(Math.abs(dx) < threshold) return;
   if(Math.abs(dx) < Math.abs(dy)) return;
 
-  if(dx < 0){
-    changeDay(1);
-  }else{
-    changeDay(-1);
-  }
+  if(dx < 0) changeDay(1);
+  else changeDay(-1);
 });
 
 render();
+loadLib();
 </script>
+
 </body>
 </html>
