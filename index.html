@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Lịch 2027</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{
+  width:100%;
+  height:100%;
+}
+body{
+  font-family:'Segoe UI',Arial,sans-serif;
+  background:#222;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:0;
+  overflow:hidden;
+}
+.card{
+  position:relative;
+  width:100%;
+  max-width:430px;
+  min-height:100vh;
+  border:3px solid #000;
+  border-top:none;
+  border-radius:0 0 26px 26px;
+  background-color:#fff;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.55), rgba(255,255,255,0.55)),
+    url("https://i.ibb.co/qMFYfF5x/att-2-DQ7-Sy-P8g-Xh-OKcq-Oe-QFOPo-MHO9uta-GYl-JF9-Udi-TAPI.jpg");
+  background-size:cover;
+  background-position:center top;
+  background-repeat:no-repeat;
+  box-shadow:0 12px 35px rgba(0,0,0,.35);
+  overflow-y:auto;
+  overflow-x:hidden;
+  touch-action:pan-y;
+  transition: transform .28s ease, opacity .28s ease;
+  padding:0 0 14px;
+}
+.pin{
+  position:absolute;
+  top:-12px;
+  left:20px;
+  width:30px;
+  height:30px;
+  background:radial-gradient(circle at 30% 30%,#888,#000);
+  border-radius:50%;
+  box-shadow:0 4px 8px rgba(0,0,0,.35);
+  z-index:20;
+}
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#000;
+  font-weight:900;
+  font-size:clamp(16px,5vw,22px);
+  padding:18px 14px 0;
+}
+.year{
+  background:#fff;
+  color:#000;
+  border:2px solid #000;
+  padding:6px 14px;
+  border-radius:12px;
+  font-size:clamp(16px,5vw,22px);
+}
+.day-big{
+  text-align:center;
+  font-size:clamp(80px,28vw,130px);
+  font-weight:900;
+  color:#000;
+  line-height:1;
+  margin-top:4px;
+}
+.week{
+  text-align:center;
+  font-size:clamp(22px,7vw,32px);
+  font-weight:900;
+  color:#000;
+  margin-bottom:8px;
+}
+.middle{padding:0 14px}
+.horizontal{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:10px;
+}
+.horizontal .line{
+  flex:1;
+  height:3px;
+  background:#000;
+  border-radius:3px;
+}
+.flower{font-size:20px}
+.bottom-row{
+  display:grid;
+  grid-template-columns:1fr 3px 1fr;
+  align-items:center;
+  gap:6px;
+}
+.lunar{
+  color:#000;
+  font-weight:800;
+  text-align:center;
+  line-height:1.15;
+  padding-right:2px;
+}
+.lunar-title{
+  font-size:clamp(11px,3.6vw,14px);
+  font-weight:800;
+}
+.lunar .num{
+  font-size:clamp(38px,13vw,52px);
+  font-weight:900;
+  line-height:1.05;
+  margin:2px 0;
+}
+.vertical{
+  width:3px;
+  height:80px;
+  background:#000;
+  margin:0 auto;
+}
+.mu{
+  color:#000;
+  font-size:clamp(18px,6vw,25px);
+  font-weight:900;
+  text-align:center;
+  padding-left:2px;
+}
+.gz-box{
+  margin-top:10px;
+  background:rgba(255,255,255,.65);
+  border:1px solid rgba(0,0,0,.25);
+  border-radius:14px;
+  padding:9px 8px;
+  color:#000;
+  font-size:clamp(12px,4vw,14px);
+  font-weight:800;
+  line-height:1.5;
+  text-align:center;
+}
+.gz-label{opacity:.75;font-weight:700}
+.deco{
+  text-align:center;
+  margin-top:10px;
+  font-size:22px;
+  color:#000;
+}
+.hint{
+  text-align:center;
+  margin:6px 8px 8px;
+  color:#000;
+  font-size:clamp(10px,3.4vw,12px);
+  font-weight:700;
+}
+.today-btn{
+  display:block;
+  margin:0 auto;
+  background:#fff;
+  color:#000;
+  border:2px solid #000;
+  border-radius:14px;
+  padding:8px 18px;
+  font-weight:900;
+  font-size:14px;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <div class="pin"></div>
+
+  <div class="top">
+    <span id="month">THÁNG MỘT</span>
+    <span class="year" id="year">2027</span>
+  </div>
+
+  <div class="day-big" id="day">1</div>
+  <div class="week" id="week">THỨ SÁU</div>
+
+  <div class="middle">
+    <div class="horizontal">
+      <div class="line"></div>
+      <div class="flower">🪷</div>
+      <div class="line"></div>
+    </div>
+
+    <div class="bottom-row">
+      <div class="lunar">
+        <div class="lunar-title" id="lunarMonth">THÁNG MƯỜI MỘT</div>
+        <div class="num" id="lunarDay">24</div>
+        <div class="lunar-title">ÂM LỊCH</div>
+      </div>
+
+      <div class="vertical"></div>
+
+      <div class="mu" id="mu">MỰ KHỐT</div>
+    </div>
+
+    <div class="gz-box">
+      <div><span class="gz-label">Ngày:</span> <span id="gzDay">Canh Thìn</span></div>
+      <div><span class="gz-label">Năm:</span> <span id="gzYear">Bính Ngọ</span></div>
+    </div>
+  </div>
+
+  <div class="deco">🌺 🪷 🌺</div>
+  <div class="hint">Trượt trái = ngày mai · Trượt phải = hôm trước</div>
+  <button class="today-btn" id="todayBtn">VỀ HÔM NAY</button>
+</div>
+
+<script>
+const names = [
+  "Mự Khốt","Mự Huộng","Mự Táu","Mự Cá","Mự Cáp",
+  "Mự Hặp","Mự Hai","Mự Mơng","Mự Pớc","Mự Cắt"
+];
+
+const weekNames = ["CHỦ NHẬT","THỨ HAI","THỨ BA","THỨ TƯ","THỨ NĂM","THỨ SÁU","THỨ BẢY"];
+const monthNames = ["THÁNG MỘT","THÁNG HAI","THÁNG BA","THÁNG TƯ","THÁNG NĂM","THÁNG SÁU","THÁNG BẢY","THÁNG TÁM","THÁNG CHÍN","THÁNG MƯỜI","THÁNG MƯỜI MỘT","THÁNG MƯỜI HAI"];
+const lunarMonthNames = ["THÁNG MỘT","THÁNG HAI","THÁNG BA","THÁNG TƯ","THÁNG NĂM","THÁNG SÁU","THÁNG BẢY","THÁNG TÁM","THÁNG CHÍN","THÁNG MƯỜI","THÁNG MƯỜI MỘT","THÁNG CHẠP"];
+
+const canArr = ["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"];
+const chiArr = ["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
+
+const lunarNewMoons = [
+  { m: 0,  d: 8,  lm: 12, days: 29 },
+  { m: 1,  d: 6,  lm: 1,  days: 30 },
+  { m: 2,  d: 8,  lm: 2,  days: 30 },
+  { m: 3,  d: 7,  lm: 3,  days: 29 },
+  { m: 4,  d: 6,  lm: 4,  days: 30 },
+  { m: 5,  d: 5,  lm: 5,  days: 29 },
+  { m: 6,  d: 4,  lm: 6,  days: 29 },
+  { m: 7,  d: 2,  lm: 7,  days: 30 },
+  { m: 8,  d: 1,  lm: 8,  days: 29 },
+  { m: 8,  d: 30, lm: 9,  days: 29 },
+  { m: 9,  d: 29, lm: 10, days: 30 },
+  { m: 10, d: 28, lm: 11, days: 30 },
+  { m: 11, d: 28, lm: 12, days: 29 }
+];
+
+const start = new Date(2027, 0, 1);
+const minDate = new Date(2027, 0, 1);
+const maxDate = new Date(2027, 11, 31);
+const tet = new Date(2027, 1, 6);
+
+const SAVE_KEY = "lich2027_current";
+const card = document.getElementById("card");
+
+let current = loadDate();
+let isAnimating = false;
+
+let tracking = false;
+let startX = 0;
+let startY = 0;
+let swiped = false;
+const threshold = 60;
+
+function stripTime(d){
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+
+function diffDays(a,b){
+  return Math.round((stripTime(b)-stripTime(a))/86400000);
+}
+
+function clampDate(d){
+  d = stripTime(d);
+  if(d < minDate) d = new Date(minDate);
+  if(d > maxDate) d = new Date(maxDate);
+  return d;
+}
+
+function loadDate(){
+  let d = new Date();
+
+  // Bỏ comment nếu muốn nhớ ngày đã lật
+  // const saved = localStorage.getItem(SAVE_KEY);
+  // if(saved) d = new Date(saved);
+
+  return clampDate(d);
+}
+
+function saveDate(){
+  try{
+    localStorage.setItem(SAVE_KEY, current.toISOString());
+  }catch(e){}
+}
+
+function getLunarInfo(d){
+  const n = diffDays(start,d);
+
+  if(d < new Date(2027,0,8)){
+    const ld = 24 + n;
+    const c = ((6+n)%10+10)%10;
+    const z = ((4+n)%12+12)%12;
+
+    return {
+      lm: 11,
+      ld,
+      gzDay:canArr[c]+" "+chiArr[z],
+      gzYear:"Bính Ngọ"
+    };
+  }
+
+  let base = null;
+  for(let i=lunarNewMoons.length-1;i>=0;i--){
+    const item = lunarNewMoons[i];
+    const nd = new Date(2027,item.m,item.d);
+    if(d >= nd){
+      base = item;
+      break;
+    }
+  }
+
+  const baseDate = new Date(2027,base.m,base.d);
+  const off = diffDays(baseDate,d);
+
+  let lm = base.lm;
+  let ld = 1 + off;
+
+  if(ld > base.days){
+    ld -= base.days;
+    lm++;
+  }
+
+  const c = ((6+n)%10+10)%10;
+  const z = ((4+n)%12+12)%12;
+
+  return {
+    lm,
+    ld,
+    gzDay:canArr[c]+" "+chiArr[z],
+    gzYear: d < tet ? "Bính Ngọ" : "Đinh Mùi"
+  };
+}
+
+function render(){
+  const d = stripTime(current);
+  const info = getLunarInfo(d);
+
+  let idx = diffDays(start,d);
+  idx = ((idx%10)+10)%10;
+
+  document.getElementById("day").textContent = d.getDate();
+  document.getElementById("month").textContent = monthNames[d.getMonth()];
+  document.getElementById("year").textContent = d.getFullYear();
+  document.getElementById("week").textContent = weekNames[d.getDay()];
+
+  document.getElementById("lunarMonth").textContent = lunarMonthNames[info.lm-1];
+  document.getElementById("lunarDay").textContent = info.ld;
+  document.getElementById("gzDay").textContent = info.gzDay;
+  document.getElementById("gzYear").textContent = info.gzYear;
+  document.getElementById("mu").textContent = names[idx];
+}
+
+function changeDay(step){
+  if(isAnimating) return;
+
+  const test = new Date(current);
+  test.setDate(test.getDate() + step);
+
+  if(test < minDate || test > maxDate) return;
+
+  isAnimating = true;
+
+  card.style.transform = step > 0 ? "translateX(-40px)" : "translateX(40px)";
+  card.style.opacity = "0";
+
+  setTimeout(()=>{
+    current = clampDate(test);
+    saveDate();
+    render();
+
+    card.style.transition = "none";
+    card.style.transform = step > 0 ? "translateX(40px)" : "translateX(-40px)";
+    card.style.opacity = "0";
+
+    requestAnimationFrame(()=>{
+      card.style.transition = "";
+      card.style.transform = "";
+      card.style.opacity = "";
+
+      setTimeout(()=>{
+        isAnimating = false;
+      }, 280);
+    });
+  }, 280);
+}
+
+document.getElementById("todayBtn").addEventListener("click", ()=>{
+  if(isAnimating) return;
+  current = clampDate(new Date());
+  saveDate();
+  render();
+});
+
+card.addEventListener("touchstart", e=>{
+  if(isAnimating) return;
+
+  tracking = true;
+  swiped = false;
+  startX = e.touches[0].clientX;
+  startY = e.touches[0].clientY;
+},{passive:true});
+
+card.addEventListener("touchmove", e=>{
+  if(!tracking) return;
+
+  const x = e.touches[0].clientX;
+  const y = e.touches[0].clientY;
+  const dx = x - startX;
+  const dy = y - startY;
+
+  if(Math.abs(dx) < 12 && Math.abs(dy) < 12) return;
+
+  if(Math.abs(dx) > Math.abs(dy)){
+    swiped = true;
+  }
+},{passive:true});
+
+card.addEventListener("touchend", e=>{
+  if(!tracking) return;
+  tracking = false;
+
+  const endX = e.changedTouches[0].clientX;
+  const endY = e.changedTouches[0].clientY;
+  const dx = endX - startX;
+  const dy = endY - startY;
+
+  if(!swiped) return;
+  if(Math.abs(dx) < threshold) return;
+  if(Math.abs(dx) < Math.abs(dy)) return;
+
+  if(dx < 0){
+    changeDay(1);
+  }else{
+    changeDay(-1);
+  }
+});
+
+render();
+</script>
+</body>
+</html>
